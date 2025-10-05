@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Employee Management Form</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: #f4f6f9;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        h1 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        .form-container {
+            background: white;
+            padding: 25px 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            max-width: 500px;
+            width: 100%;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        input {
+            padding: 12px 14px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.2s ease-in-out;
+        }
+        
+        input:focus {
+            border-color: #4a90e2;
+            outline: none;
+            background-color: #f0f8ff;
+        }
+        
+        button {
+            padding: 12px 20px;
+            background-color: #4CAF50;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        button:hover {
+            background-color: #45a049;
+        }
+        
+        #message {
+            font-weight: 600;
+            margin-top: 10px;
+        }
+        
+        .error {
+            color: #e74c3c;
+        }
+        
+        .success {
+            color: #27ae60;
+        }
+        
+        h2 {
+            margin-top: 40px;
+            font-size: 26px;
+            color: #444;
+        }
+        
+        #employeeList {
+            margin-top: 20px;
+            max-width: 600px;
+            width: 100%;
+        }
+        
+        .employee {
+            background-color: #ffffff;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .employee-info {
+            font-size: 16px;
+            color: #333;
+        }
+        
+        .employee button {
+            background-color: #e74c3c;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .employee button:hover {
+            background-color: #c0392b;
+        }
+        
+        #noEmployees {
+            font-style: italic;
+            color: #888;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Employee Management Form</h1>
+
+    <div class="form-container">
+        <div class="form-group">
+            <input type="text" id="name" placeholder="Enter Name">
+            <input type="text" id="profession" placeholder="Enter Profession">
+            <input type="number" id="age" placeholder="Enter Age">
+            <button onclick="addEmployee()">Add Employee</button>
+        </div>
+
+        <div id="message"></div>
+    </div>
+
+    <h2>Added Employees</h2>
+    <div id="employeeList">
+        <p id="noEmployees">You have 0 employees.</p>
+    </div>
+
+    <script>
+        let employees = [];
+        let idCounter = 1;
+
+        function addEmployee() {
+            const name = document.getElementById('name').value.trim();
+            const profession = document.getElementById('profession').value.trim();
+            const age = document.getElementById('age').value.trim();
+            const messageDiv = document.getElementById('message');
+
+            // Clear previous message
+            messageDiv.textContent = '';
+            messageDiv.className = '';
+
+            if (!name || !profession || !age) {
+                messageDiv.textContent = "Error: Please fill in all fields before adding an employee.";
+                messageDiv.classList.add('error');
+                return;
+            }
+
+            const newEmployee = {
+                id: idCounter++,
+                name: name,
+                profession: profession,
+                age: parseInt(age)
+            };
+
+            employees.push(newEmployee);
+
+            messageDiv.textContent = "Success: Employee Added!";
+            messageDiv.classList.add('success');
+
+            document.getElementById('name').value = '';
+            document.getElementById('profession').value = '';
+            document.getElementById('age').value = '';
+
+            renderEmployees();
+        }
+
+        function renderEmployees() {
+            const employeeList = document.getElementById('employeeList');
+            employeeList.innerHTML = '';
+
+            if (employees.length === 0) {
+                employeeList.innerHTML = '<p id="noEmployees">You have 0 employees.</p>';
+                return;
+            }
+
+            employees.forEach((emp) => {
+                const empDiv = document.createElement('div');
+                empDiv.className = 'employee';
+
+                empDiv.innerHTML = `
+          <div class="employee-info">
+            <strong>${emp.id}.</strong> ${emp.name} - ${emp.profession}, Age: ${emp.age}
+          </div>
+          <button onclick="deleteEmployee(${emp.id})">Delete</button>
+        `;
+
+                employeeList.appendChild(empDiv);
+            });
+        }
+
+        function deleteEmployee(empId) {
+            employees = employees.filter(emp => emp.id !== empId);
+            renderEmployees();
+        }
+    </script>
+
+</body>
+
+</html>
